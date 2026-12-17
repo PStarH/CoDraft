@@ -1,0 +1,11 @@
+/* 
+  InfoPlist.strings
+  CoDraft
+  Created by Tw93 on 2022/6/9.
+  Edit by ganwt on 2023/2/13
+*/
+
+
+"CFBundleDisplayName" = "共稿";
+
+"CFBundleName" = "共稿";

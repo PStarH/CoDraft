@@ -1,0 +1,9 @@
+/*
+  InfoPlist.strings
+  CoDraft
+*/
+
+
+"CFBundleDisplayName" = "CoDraft";
+
+"CFBundleName" = "CoDraft";

@@ -1,0 +1,10 @@
+/* InfoPlist.strings
+  CoDraft
+  Created by Tw93 on 2022/6/9. */
+"CFBundleDisplayName" = "共稿";
+
+/* Bundle name */
+"CFBundleName" = "共稿";
+
+/* (No Comment) */
+"Markdown" = "Markdown";

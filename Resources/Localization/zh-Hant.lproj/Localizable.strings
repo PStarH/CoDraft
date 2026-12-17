@@ -1,0 +1,431 @@
+/* About Window */
+"About" = "關於";
+
+/* No comment provided by engineer. */
+"%d CoDraft" = "%d 篇共稿";
+
+
+/* Toast messages without emoji prefix */
+"Formatted" = "排版完成";
+"Typography cleaned up" = "排版已清理";
+"Typography is already clean" = "排版無需清理";
+"Press Esc to exit" = "按 Esc 鍵結束簡報模式";
+"Exit preview to format" = "退出預覽後才能排版";
+"Saved to Downloads" = "已輸出到下載項目檔案夾";
+"Saved" = "已儲存";
+"Changed on disk. Your version was backed up" = "檢測到外部修改，本地內容已備份";
+"This note changed elsewhere. That version was backed up" = "檢測到外部修改，外部那一版已備份";
+"This note changed elsewhere. That version is in version history" = "檢測到外部修改，外部那一版在版本歷史裡";
+"Changed on disk. Your version is in version history" = "檢測到外部修改，本地內容在版本歷史裡";
+"Can't switch notes while exporting" = "匯出過程中無法切換筆記";
+"Couldn't move %d note(s) to Trash" = "%d 篇筆記未能移到垃圾桶，可能受權限或同步限制";
+"Couldn't restore %d note(s) from the Trash" = "%d 篇筆記未能從垃圾桶還原";
+"Uploading image…" = "正在上傳圖片…";
+"Upload failed. The local image was kept" = "圖片上傳失敗，已保留本機路徑";
+"The bucket refused the upload (%@). The local image was kept" = "儲存貯體拒絕了上傳（%@），已保留本機路徑";
+"The public URL does not show the uploaded image. The local image was kept" = "存取網址打不開剛上傳的圖片，已保留本機路徑";
+"The image upload settings are incomplete. The local image was kept" = "圖片上傳的設定不完整，已保留本機路徑";
+"Add the bucket name at the end of the S3 API address" = "在 S3 API 位址末尾加上儲存貯體名稱";
+"Install and set up %@ first" = "請先安裝並設定 %@";
+"Press ⌘⇧W to leave single-file mode" = "按 ⌘⇧W 結束單獨編輯模式";
+"No note has this title" = "沒有找到這個標題的筆記";
+"Several notes share this title. Showing search results" = "有多篇同名筆記，已顯示搜尋結果";
+"Note link copied" = "已拷貝筆記連結";
+"File path copied" = "已拷貝檔案路徑";
+"Separate slides with --- to present" = "用 --- 分隔投影片後才能簡報";
+"Formatting failed" = "排版失敗";
+"“%@” already exists in this folder" = "這個檔案夾裡已有「%@」";
+"Formatting cancelled" = "已取消排版";
+
+
+/* No comment provided by engineer. */
+"Add" = "加入";
+
+/* No comment provided by engineer. */
+"Move %d note(s) to the system Trash?" = "將 %d 篇筆記移到系統垃圾桶？";
+
+/* No comment provided by engineer. */
+
+/* Delete menu */
+"Cancel" = "取消";
+
+/* No comment provided by engineer. */
+
+/* No comment provided by engineer. */
+
+/* No comment provided by engineer. */
+"Copy Link" = "拷貝連結";
+
+/* No comment provided by engineer. */
+"Copy Plain Text" = "拷貝純文字";
+
+/* No comment provided by engineer. */
+
+/* No comment provided by engineer. */
+
+/* No comment provided by engineer. */
+"Edit Link…" = "編輯連結…";
+
+
+/* Menu */
+"Move" = "移動";
+
+/* Menu */
+"Export" = "導出";
+
+/* No comment provided by engineer. */
+"New project" = "新增檔案夾";
+
+/* No comment provided by engineer. */
+
+/* No comment provided by engineer. */
+"Preferences" = "設定";
+
+/* 偏好設定 - 分組標題 */
+"Note Location" = "筆記位置";
+"Typography" = "編輯";
+
+/* 偏好設定 - 通用標籤 */
+"Appearance" = "外觀";
+"Language" = "語言";
+"General" = "通用";
+"Editor" = "編輯器";
+"Fonts" = "字體";
+"Preview" = "預覽";
+"Yes" = "是";
+"No" = "否";
+
+/* 偏好設定 - 選項 */
+"System" = "系統";
+"Light" = "淺色";
+"Dark" = "深色";
+"Always" = "總是";
+"On Hover" = "懸停時";
+"Never" = "從不";
+"Image Upload" = "圖片上傳";
+"None" = "無";
+
+/* 編輯器設定 - 選項 */
+"End" = "結尾";
+"Right" = "右側";
+"Bottom" = "底部";
+"Editing" = "編輯";
+"Full Width" = "全寬";
+"Auto" = "自動";
+
+/* Delete menu */
+
+/* No comment provided by engineer. */
+"Remove Link" = "移除連結";
+
+/* No comment provided by engineer. */
+"Move to Trash" = "移到垃圾桶";
+
+/* No comment provided by engineer. */
+"Rename Folder" = "重新命名檔案夾";
+
+/* No comment provided by engineer. */
+
+/* No comment provided by engineer. */
+"Show in Finder" = "在 Finder 中顯示";
+"Reveal in Finder" = "在 Finder 中顯示";
+"Open in Terminal" = "在終端機中開啟";
+
+/* View menu */
+"Sort by" = "排序方式";
+
+/* No comment provided by engineer. */
+
+/* Delete menu */
+
+/* Delete menu */
+
+/* Sidebar label */
+"Trash" = "垃圾桶";
+
+/* Untitled Note */
+"Untitled Note" = "未命名筆記";
+
+/* Menu */
+"View" = "顯示方式";
+
+/* Font Names */
+
+/* ClipboardManager Messages */
+
+/* Image Preview Tip */
+"Hold ⌘ Command key to preview images" = "按住 ⌘ Command 鍵可預覽圖片";
+
+/* Missing translations */
+"Link" = "連結";
+"CoDraft [preview]" = "共稿 [預覽]";
+"New" = "新建";
+"New Folder" = "新增檔案夾";
+"New Subfolder" = "新增子檔案夾";
+"Notes" = "共稿";
+"OK" = "好的";
+"Please enter image title:" = "請輸入圖片標題：";
+"Please enter project name:" = "請輸入名稱：";
+"Please try again" = "請再試一次";
+"Quit CoDraft" = "退出共稿";
+"Search" = "搜尋";
+"Strikethrough" = "刪除線";
+"Toggle Preview" = "切換預覽";
+"Underline" = "底線";
+"URL has been copied to clipboard" = "連結已拷貝到剪貼簿";
+"Code Background:" = "程式碼背景：";
+
+/* Preview Search Bar */
+"Previous" = "上一個";
+"Next" = "下一個";
+"Done" = "完成";
+"Replace" = "取代";
+"Replace All" = "全部取代";
+
+/* Clean attachments */
+"Moved %d unused attachment(s) to Trash" = "已將 %d 個未使用的附件移到垃圾桶";
+"Some attachments could not be removed" = "部分附件無法清理";
+"Some notes could not be read, so no attachments were cleaned" = "部分筆記讀取失敗，這次沒有清理附件";
+"CoDraft PPT PDF" = "共稿 PPT PDF";
+"Clean" = "清理";
+
+/* Export Messages */
+"Exporting..." = "正在匯出";
+"Export failed" = "匯出失敗";
+"System version too low" = "系統版本過低";
+"Save Failed" = "儲存失敗";
+"Critical Error" = "嚴重錯誤";
+"Failed to initialize main window. Please restart the application." = "初始化主視窗失敗，請重新啟動應用程式。";
+"Move Images to Trash" = "將圖片移到垃圾桶";
+"Restore Images" = "還原圖片";
+"Quit" = "結束";
+"Formatting... click again to cancel" = "正在排版…再次點擊可取消";
+"Format" = "排版";
+"Presentation" = "演示";
+"Toggle Note List" = "列表";
+"Toggle Split Mode" = "分欄";
+"Enter title" = "輸入標題";
+
+/* Always On Top */
+"Window stays on top" = "視窗已置頂";
+"Window normal mode" = "視窗已取消置頂";
+
+/* Menu Items */
+"Always On Top" = "視窗置頂";
+"Pin Note" = "置頂筆記";
+
+/* File Operations */
+"Duplicate note name" = "筆記名稱重複";
+"Note \"%@\" already exists" = "筆記「%@」已存在";
+"Please select default storage directory" = "請選擇預設儲存目錄";
+"Select Markdown files or folders to import" = "選擇要匯入的 Markdown 檔案或檔案夾";
+"No Markdown files to import" = "沒有找到可匯入的 Markdown 檔案";
+"Could not use this folder" = "無法使用這個檔案夾";
+"Selected storage folder is not a folder." = "所選儲存位置不是檔案夾。";
+"CoDraft cannot write to this folder. Choose a writable folder or enable offline access in the cloud drive app." = "共稿無法寫入這個檔案夾。請選擇可寫入的檔案夾，或在雲端硬碟 App 中開啟離線存取。";
+
+/* Reload Note */
+"Reload Note" = "重新載入";
+"You have unsaved changes. Reload will discard them." = "你有未儲存的更改，重新載入將會丟棄它們。";
+"Reload" = "重新載入";
+"Note reloaded" = "筆記已重新載入";
+"Font size: %d" = "字體大小：%d";
+
+/* Version History */
+"Version History" = "版本歷史";
+"Current Version" = "目前版本";
+"Restore to This Version" = "還原到此版本";
+"Restored to version from %@" = "已還原到 %@ 的版本";
+"No Version History" = "暫無歷史版本";
+"Words" = "字數";
+"Characters" = "字元";
+"Paragraphs" = "段落";
+"Reading Time" = "閱讀時間";
+"Modified" = "修改";
+"Created" = "建立";
+"Backlinks" = "反向連結";
+"Project name" = "檔案夾名稱";
+"Recommended" = "推薦";
+"All Fonts" = "全部字體";
+"Not installed" = "未安裝";
+"Install the font first" = "需要先安裝字體";
+"CoDraft does not bundle this font. Double-click the downloaded file to install it, and CoDraft switches to it on its own. Personal non-commercial use is free; commercial work needs a license from Tsanger." = "共稿不內建這個字體，下載後按兩下檔案安裝，裝好之後會自動換上，個人非商業使用免費，商用需要向倉耳另外購買授權。";
+"Download Font" = "下載字體";
+"Chinese" = "中文";
+"Latin" = "西文";
+"Same as Text" = "跟隨正文";
+"Rename" = "重新命名";
+"Unpin Note" = "取消置頂";
+"Image" = "影像";
+"This note could not be read, so it was left as it is" = "這篇筆記讀取失敗，已經保持原樣沒有改動";
+"This note's text encoding could not be determined, so it opened read-only" = "這篇筆記的文字編碼無法確定，已用唯讀方式開啟";
+"This note is read-only, so it was not moved" = "這篇筆記是唯讀的，沒有移動";
+"A file is still being copied into this note, so it was not moved" = "這篇筆記還有檔案在複製，沒有移動";
+"This note no longer exists on disk, so edits are not saved" = "這篇筆記已不在磁碟上，修改不會儲存";
+"Version" = "版本";
+"Show Info" = "顯示資訊";
+"Copy URL" = "拷貝連結";
+"Copy Path" = "拷貝路徑";
+"Duplicate" = "複製";
+"CoDraft PPT" = "共稿 PPT";
+"Toggle Split View" = "切換分欄";
+
+/* Folder moving */
+"Move to…" = "移動到…";
+"This folder cannot be moved." = "此檔案夾無法移動。";
+"Choose a folder in the same library." = "選擇同一個筆記庫內的檔案夾。";
+"A folder cannot be moved into itself or its subfolders." = "不能將檔案夾移入自身或其子檔案夾。";
+"A folder with this name already exists at the destination." = "目標位置已有同名檔案夾。";
+"Save the pending changes before moving this folder." = "先儲存未儲存的內容，再移動檔案夾。";
+"A folder is already being moved." = "已有檔案夾正在移動。";
+
+/* Settings window */
+"Restart" = "重新啟動";
+"Change" = "更改";
+"Follow the system, or stay light or dark" = "跟隨系統，或固定淺色、深色";
+"Takes effect after CoDraft restarts" = "重新啟動共稿後生效";
+"Button Display" = "按鈕顯示";
+"When the title bar buttons show" = "標題列按鈕什麼時候出現";
+"Activate Shortcut" = "喚起快速鍵";
+"Bring CoDraft to the front from any app" = "在任何 App 裡叫出共稿";
+"Default Mode" = "預設模式";
+"Write alone, or with the preview beside it" = "只顯示編輯區，或在旁邊並排預覽";
+"Split" = "分欄";
+"Send pasted images through an uploader app" = "貼上的圖片交給上傳工具處理";
+"Line Breaks" = "換行方式";
+"Every Newline" = "每次換行";
+"GitHub Style" = "GitHub 風格";
+"Each newline starts a new line in the preview" = "預覽中每次換行都會另起一行";
+"A new line in the preview needs a blank line" = "預覽中需要空一行才會換行";
+"Open Preview At" = "預覽開啟位置";
+"Top" = "頂部";
+"Current Position" = "目前位置";
+"Preview Width" = "預覽寬度";
+"Editor Font" = "編輯字體";
+"Preview Font" = "預覽字體";
+"Code Font" = "程式碼字體";
+"Used in fenced code blocks" = "用於程式碼區塊";
+"Interface Font" = "介面字體";
+"Used in the sidebar and note list" = "用於側欄和筆記列表";
+"Presentation Font Size" = "簡報字體大小";
+"Used for CoDraft PPT slides" = "用於共稿 PPT 投影片";
+"All Notes" = "全部";
+"Move the folder “%@” and everything in it to the Trash?" = "將「%@」檔案夾連同裡面的內容一起移到垃圾桶？";
+"Move %d unused attachment(s) to Trash?" = "將 %d 個未使用的附件移到垃圾桶？";
+"No unused attachments" = "沒有未使用的附件";
+"Title not saved. Click it again to rename" = "標題未儲存，再點一次標題即可重新命名";
+"Title is too long to save" = "標題太長，沒法儲存";
+"CoDraft cannot read this folder. If it is on a cloud drive, open that drive's app and make sure the folder shows in Finder." = "共稿無法讀取這個檔案夾，如果它在雲端硬碟裡，開啟雲端硬碟 App 並確認它在 Finder 中可見。";
+"Keep this window above other apps" = "視窗始終顯示在其他 App 上方";
+"Where the preview starts when you open it" = "打開預覽時從哪裡開始顯示";
+"How wide the text runs in the preview" = "預覽中內文的最大寬度";
+"Used in the editor" = "用於編輯區";
+"Used in the preview and exports" = "用於預覽和匯出";
+"The folder your notes are stored in" = "筆記所在的檔案夾";
+"iCloud Drive" = "iCloud 雲碟";
+"Moved to Trash" = "已移到垃圾桶";
+"Undo" = "還原";
+"Press ⌘N to create a note" = "按 ⌘N 新增筆記";
+"No results" = "沒有結果";
+"%@: %@" = "%@：%@";
+"CoDraft for iPhone and iPad" = "iPhone 與 iPad 版";
+"Pick up your iCloud Drive notes on iPhone and iPad" = "筆記放在 iCloud 雲碟時，在手機和平板上也能接著看和寫";
+"View in App Store" = "在 App Store 檢視";
+"Opened Files" = "臨時開啟";
+
+/* Window title of CoDraft > Open Source Licenses */
+"Open Source Licenses" = "開源授權";
+
+"Allow CoDraft to read this folder to show the note's images" = "允許共稿讀取這個檔案夾，筆記裡的圖片才能顯示";
+"Allow" = "允許";
+
+/* Placeholder words of the templates typed as /table, /markmap, /mermaid, /plantuml, /fold and /task plus Tab */
+"Column 1" = "欄1";
+"Column 2" = "欄2";
+"Column 3" = "欄3";
+"Topic" = "主題";
+"Branch 1" = "分支1";
+"Branch 2" = "分支2";
+"Item 1" = "內容1";
+"Item 2" = "內容2";
+"Item 3" = "內容3";
+"Start" = "開始";
+"Process" = "處理";
+"Finish" = "結束";
+"Message" = "訊息";
+"Click to expand" = "點擊展開";
+"Content goes here" = "內容區域";
+"Task 1" = "待完成任務1";
+"Task 2" = "待完成任務2";
+"Finished task" = "已完成任務";
+
+/* Image upload to S3 or R2 */
+"Save" = "儲存";
+"Set Up" = "設定";
+"Pasted images upload to %@" = "貼上的圖片上傳到 %@";
+"Upload to S3 or R2" = "上傳到 S3 或 R2";
+"Could not save the secret key to the Keychain" = "密鑰沒能存進鑰匙圈";
+"Images go to your bucket and the note links them through the public URL. The secret key is kept in your Keychain." = "圖片會上傳到你的儲存貯體，筆記裡用存取網址引用它，密鑰存在鑰匙圈裡。";
+"Todo" = "待辦事項";
+
+/* Content width and external folder switching */
+"Content Width" = "內容寬度";
+"Maximum width for editing and preview" = "編輯和預覽中內文的最大寬度";
+"Open" = "打開";
+"Choose a Markdown file or folder to open" = "選擇要打開的 Markdown 檔案或資料夾";
+"Folder or file no longer exists" = "資料夾或檔案已不存在";
+"No Recent Locations" = "暫無最近打開的目錄";
+"Clear Menu" = "清除選單";
+
+/* Mobile sync guide */
+"Scan with iPhone Camera to install from the App Store" = "使用 iPhone 相機掃碼，直達 App Store 安裝";
+"Your notes are already in iCloud Drive. Open the same folder on iPhone to sync right away." = "你的筆記已在 iCloud 雲碟中，在 iPhone 上選擇同一個檔案夾即可同步。";
+"Move your notes folder into iCloud Drive so iPhone and iPad can open the same files." = "將筆記目錄移入 iCloud 雲碟後，iPhone 和 iPad 就能直接同步讀寫。";
+"Keep using this Mac app as-is. Your Markdown files, images and pins stay untouched." = "Mac 版無需解除安裝重裝，原有 Markdown 檔案、圖片與置頂皆原封不動。";
+"Open iCloud Drive" = "打開 iCloud 雲碟";
+"Open in App Store" = "在 App Store 打開";
+
+/* Local AI tools */
+"AI Tools" = "AI 工具";
+"Close AI Tools" = "關閉 AI 工具";
+"Local actions only · no model or network" = "僅執行本機操作 · 不使用模型或網路";
+"Summarize" = "摘要";
+"Clean Formatting" = "清理排版";
+"Extract Tasks" = "擷取任務";
+"Copy Context" = "拷貝上下文";
+"Copy Result" = "拷貝結果";
+"Choose an action to inspect this note." = "選擇一個操作來檢查這篇筆記。";
+"No readable content found." = "沒有找到可讀內容。";
+"Formatting is already clean." = "排版已經很整潔。";
+"Apply to Note" = "套用到筆記";
+"No open tasks found." = "沒有找到未完成的任務。";
+"Untitled task" = "未命名任務";
+"Summary" = "摘要";
+"Cleaned Formatting" = "已清理排版";
+"Open Tasks" = "未完成任務";
+"Context" = "上下文";
+"Open a note to use local tools." = "打開一篇筆記即可使用本機工具。";
+"Working locally…" = "正在本機處理…";
+"The note changed. Run the action again." = "筆記已發生變化，請重新執行操作。";
+"Formatting could not be applied." = "無法套用排版結果。";
+"Formatting applied" = "排版結果已套用";
+"Copied to clipboard" = "已拷貝到剪貼簿";
+"%d notes selected for context" = "已選取%d篇筆記作為上下文";
+"Approximately %d tokens" = "約%d 個 Token";
+"Frontmatter" = "文件屬性";
+"Send Note to Web Chat" = "傳送筆記到網頁聊天";
+"Insert Web Selection" = "插入網頁選取內容";
+"Reload Web Chat" = "重新載入網頁聊天";
+"Local Note Tools" = "筆記本機工具";
+"Inserted into note" = "已插入筆記";
+"Select a web answer first" = "請先選取網頁回答內容";
+"Insert the current note into the official web chat composer" = "將目前筆記插入官方網頁聊天輸入框";
+"Select an answer in the web chat, then insert it into the note" = "在網頁聊天中選取回答，然後插入筆記";
+"The web chat composer is not ready" = "網頁聊天輸入框還沒準備好";
+"Sent to web chat" = "已傳送到網頁聊天";
+"Ask the official web chat" = "向官方網頁聊天提問";
+"Include context" = "包含上下文";
+"No note selected" = "未選擇筆記";
+"Current note context" = "目前筆記上下文";
+"Write a request, then send it to the selected provider" = "寫下請求，然後傳送給選取的服務";
+"Send" = "傳送";

@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoDraft"
+  short_description: "Create polished notes and slides for CoDraft"
+  default_prompt: "Use $miaoyan to create a polished CoDraft note or presentation."

@@ -1,0 +1,455 @@
+/* About Window */
+"About" = "MiaoYanについて";
+
+/* No comment provided by engineer. */
+"Add" = "追加";
+
+/* No comment provided by engineer. */
+"Move %d note(s) to the system Trash?" = "%d件のメモをシステムのゴミ箱に移動しますか？";
+
+/* No comment provided by engineer. */
+
+/* Delete menu */
+"Cancel" = "キャンセル";
+
+/* No comment provided by engineer. */
+
+/* No comment provided by engineer. */
+"Copy Link" = "リンクをコピー";
+
+/* No comment provided by engineer. */
+"Copy Plain Text" = "プレーンテキストをコピー";
+
+/* No comment provided by engineer. */
+
+/* No comment provided by engineer. */
+
+
+/* No comment provided by engineer. */
+"CoDraft [preview]" = "共稿を「プレビュー」";
+
+/* No comment provided by engineer. */
+"Link" = "リンク";
+
+/* Menu */
+"Move" = "移動";
+
+/* Menu */
+"Export" = "書き出す";
+
+/* 設定 - セクション */
+"Note Location" = "ノート保存先";
+"Typography" = "タイポグラフィ";
+
+/* 設定 - ラベル */
+"Appearance" = "外観";
+"Language" = "言語";
+"General" = "一般";
+"Editor" = "エディタ";
+"Fonts" = "フォント";
+"Preview" = "プレビュー";
+"Yes" = "はい";
+"No" = "いいえ";
+
+/* 設定 - オプション */
+"System" = "システム";
+"Light" = "ライト";
+"Dark" = "ダーク";
+"Always" = "常に";
+"On Hover" = "ホバー時";
+"Never" = "しない";
+"Image Upload" = "画像アップロード";
+"None" = "なし";
+
+/* エディタ設定 - オプション */
+"End" = "末尾";
+"Right" = "右";
+"Bottom" = "下";
+"Editing" = "編集";
+"Full Width" = "全幅";
+"Auto" = "自動";
+
+/* No comment provided by engineer. */
+"New" = "新規作成";
+
+/* No comment provided by engineer. */
+"New Folder" = "新規フォルダ";
+
+/* No comment provided by engineer. */
+"New Subfolder" = "新規サブフォルダ";
+
+/* No comment provided by engineer. */
+"New project" = "新規フォルダ";
+
+/* Sidebar label */
+"Notes" = "共稿";
+
+/* No comment provided by engineer. */
+"OK" = "はい";
+
+/* Edit area */
+"Please enter image title:" = "画像のタイトルを入力してください：";
+
+/* No comment provided by engineer. */
+"Please enter project name:" = "フォルダ名を入力してください：";
+
+/* No comment provided by engineer. */
+"Please try again" = "もう一度お試しください";
+
+/* No comment provided by engineer. */
+"Preferences" = "設定";
+
+/* No comment provided by engineer. */
+"Quit CoDraft" = "共稿を終了する";
+
+/* Delete menu */
+
+/* No comment provided by engineer. */
+"Move to Trash" = "ゴミ箱に移動";
+
+/* No comment provided by engineer. */
+"Rename Folder" = "フォルダの名前を変更";
+
+/* No comment provided by engineer. */
+"Show in Finder" = "Finderに表示";
+"Reveal in Finder" = "Finderで表示";
+"Open in Terminal" = "ターミナルで開く";
+
+/* View menu */
+"Sort by" = "並び替え";
+
+/* No comment provided by engineer. */
+"Strikethrough" = "取り消し線";
+
+/* Delete menu */
+
+/* Delete menu */
+
+/* No comment provided by engineer. */
+"Toggle Preview" = "プレビューを切り替え";
+
+/* Sidebar label */
+"Trash" = "ゴミ箱";
+
+/* No comment provided by engineer. */
+"Underline" = "アンダーライン";
+
+/* Untitled Note */
+"Untitled Note" = "名称未設定";
+
+/* No comment provided by engineer. */
+"URL has been copied to clipboard" = "URLがクリップボードにコピーされました。";
+
+/* Menu */
+"View" = "表示";
+
+"Search" = "検索";
+
+
+
+
+"%d CoDraft" = "%d つ共稿";
+
+
+/* Toast messages without emoji prefix */
+"Formatted" = "整形しました。";
+"Typography cleaned up" = "組版をクリーンアップしました。";
+"Typography is already clean" = "組版はすでにきれいです。";
+"Press Esc to exit" = "Esc キーを押して終了します。";
+"Exit preview to format" = "整形するには、プレビューモードを終了してください。";
+"Saved to Downloads" = "ダウンロードフォルダに保存されました。";
+"Saved" = "保存しました。";
+"Changed on disk. Your version was backed up" = "外部からの変更を検出しました。ローカルの内容をバックアップしました。";
+"This note changed elsewhere. That version was backed up" = "外部からの変更を検出しました。その内容をバックアップしました。";
+"This note changed elsewhere. That version is in version history" = "外部からの変更を検出しました。その内容はバージョン履歴にあります。";
+"Changed on disk. Your version is in version history" = "外部からの変更を検出しました。ローカルの内容はバージョン履歴にあります。";
+"Can't switch notes while exporting" = "書き出し中はノートを切り替えできません。";
+"Couldn't move %d note(s) to Trash" = "%d 件のノートをゴミ箱に移動できませんでした。";
+"Couldn't restore %d note(s) from the Trash" = "%d 件のノートをゴミ箱から戻せませんでした。";
+"Uploading image…" = "画像をアップロード中…";
+"Upload failed. The local image was kept" = "画像のアップロードに失敗しました。ローカルの画像はそのまま残っています";
+"The bucket refused the upload (%@). The local image was kept" = "バケットがアップロードを拒否しました（%@）。ローカルの画像はそのまま残っています";
+"The public URL does not show the uploaded image. The local image was kept" = "公開 URL でアップロードした画像を開けません。ローカルの画像はそのまま残っています";
+"The image upload settings are incomplete. The local image was kept" = "画像アップロードの設定が完了していません。ローカルの画像はそのまま残っています";
+"Add the bucket name at the end of the S3 API address" = "S3 API のアドレスの末尾にバケット名を付けてください";
+"Install and set up %@ first" = "先に %@ をインストールして設定してください";
+"Press ⌘⇧W to leave single-file mode" = "単独モードは ⌘⇧W で終了します";
+"No note has this title" = "このタイトルのノートはありません";
+"Several notes share this title. Showing search results" = "同じタイトルのノートが複数あります。検索結果を表示します";
+"Note link copied" = "ノートのリンクをコピーしました";
+"File path copied" = "パスがコピーされました。";
+"Separate slides with --- to present" = "--- でスライドを区切るとプレゼンテーションできます";
+"Formatting failed" = "整形に失敗しました";
+"“%@” already exists in this folder" = "このフォルダにはすでに「%@」があります";
+"Formatting cancelled" = "整形をキャンセルしました";
+
+
+"Edit Link…" = "リンクを編集";
+"Remove Link" = "リンクを削除";
+
+
+/* Font Names */
+
+/* ClipboardManager Messages */
+
+/* Image Preview Tip */
+"Hold ⌘ Command key to preview images" = "⌘ Command キーを押しながら画像をプレビュー";
+
+/* Missing translations */
+"Code Background:" = "コード背景：";
+
+/* Preview Search Bar */
+"Previous" = "前へ";
+"Next" = "次へ";
+"Done" = "完了";
+"Replace" = "置換";
+"Replace All" = "すべて置換";
+
+/* Clean attachments */
+"Moved %d unused attachment(s) to Trash" = "未使用の添付ファイル %d 件をゴミ箱に移動しました";
+"Some attachments could not be removed" = "一部の添付ファイルを削除できませんでした";
+"Some notes could not be read, so no attachments were cleaned" = "一部のノートを読み込めなかったため、添付ファイルは整理しませんでした";
+"CoDraft PPT PDF" = "共稿 スライド PDF";
+"Clean" = "整理";
+
+/* Export Messages */
+"Exporting..." = "書き出し中";
+"Export failed" = "書き出しに失敗しました";
+"System version too low" = "システムバージョンが低すぎます";
+"Enter title" = "タイトルを入力";
+"Save Failed" = "保存に失敗しました";
+"Critical Error" = "重大なエラー";
+"Failed to initialize main window. Please restart the application." = "メインウインドウの初期化に失敗しました。アプリを再起動してください。";
+"Move Images to Trash" = "画像をゴミ箱に移動";
+"Restore Images" = "画像を復元";
+"Quit" = "終了";
+"Formatting... click again to cancel" = "整形中…もう一度クリックでキャンセル";
+"Format" = "整形";
+"Presentation" = "プレゼン";
+"Toggle Note List" = "リスト";
+"Toggle Split Mode" = "分割";
+
+/* Always On Top */
+"Window stays on top" = "ウインドウを最前面に固定";
+"Window normal mode" = "ウインドウ通常モード";
+
+/* Menu Items */
+"Always On Top" = "常に最前面に表示";
+"Pin Note" = "ノートをピン留め";
+
+/* File Operations */
+"Duplicate note name" = "ノート名が重複しています";
+"Note \"%@\" already exists" = "ノート「%@」は既に存在します";
+"Please select default storage directory" = "デフォルトの保存先ディレクトリを選択してください";
+"Select Markdown files or folders to import" = "読み込む Markdown ファイルまたはフォルダを選択してください";
+"No Markdown files to import" = "読み込める Markdown ファイルが見つかりませんでした。";
+"Could not use this folder" = "このフォルダを使用できません";
+"Selected storage folder is not a folder." = "選択した保存先はフォルダではありません。";
+"CoDraft cannot write to this folder. Choose a writable folder or enable offline access in the cloud drive app." = "CoDraft はこのフォルダに書き込めません。書き込み可能なフォルダを選ぶか、クラウドドライブアプリでオフラインアクセスを有効にしてください。";
+
+/* Reload Note */
+"Reload Note" = "再読み込み";
+"You have unsaved changes. Reload will discard them." = "未保存の変更があります。再読み込みすると破棄されます。";
+"Reload" = "再読み込み";
+"Note reloaded" = "ノートを再読み込みしました";
+"Font size: %d" = "文字サイズ：%d";
+
+/* Version History */
+"Version History" = "バージョン履歴";
+"Current Version" = "現在のバージョン";
+"Restore to This Version" = "このバージョンに復元";
+"Restored to version from %@" = "%@ のバージョンに復元しました";
+"No Version History" = "バージョン履歴はありません";
+"Words" = "語数";
+"Characters" = "文字数";
+"Paragraphs" = "段落";
+"Reading Time" = "読了時間";
+"Modified" = "更新";
+"Created" = "作成";
+"Backlinks" = "バックリンク";
+"Project name" = "フォルダ名";
+"Recommended" = "おすすめ";
+"All Fonts" = "すべてのフォント";
+"Not installed" = "未インストール";
+"Install the font first" = "先にフォントをインストールしてください";
+"CoDraft does not bundle this font. Double-click the downloaded file to install it, and CoDraft switches to it on its own. Personal non-commercial use is free; commercial work needs a license from Tsanger." = "CoDraft はこのフォントを同梱していません。ダウンロードしたファイルをダブルクリックしてインストールすると、自動で切り替わります。個人の非商用利用は無償、商用利用には倉耳のライセンスが必要です。";
+"Download Font" = "フォントをダウンロード";
+"Chinese" = "中国語";
+"Latin" = "欧文";
+"Same as Text" = "本文と同じ";
+"Rename" = "名前変更";
+"Unpin Note" = "ノートのピン留めを解除";
+"Image" = "画像";
+"This note could not be read, so it was left as it is" = "このノートを読み込めなかったため、変更せずにそのままにしています";
+"This note's text encoding could not be determined, so it opened read-only" = "このノートの文字コードを判別できなかったため、読み取り専用で開きました";
+"This note is read-only, so it was not moved" = "このノートは読み取り専用のため、移動しませんでした";
+"A file is still being copied into this note, so it was not moved" = "このノートにはまだファイルをコピー中のため、移動しませんでした";
+"This note no longer exists on disk, so edits are not saved" = "このノートはディスク上にもう存在しないため、変更は保存されません";
+"Version" = "バージョン";
+"Show Info" = "情報";
+"Copy URL" = "コピーする URL";
+"Copy Path" = "パスをコピー";
+"Duplicate" = "複写する";
+"CoDraft PPT" = "共稿 スライド";
+"Toggle Split View" = "分割表示を切り替え";
+
+/* Folder moving */
+"Move to…" = "移動先…";
+"This folder cannot be moved." = "このフォルダは移動できません。";
+"Choose a folder in the same library." = "同じライブラリ内のフォルダを選んでください。";
+"A folder cannot be moved into itself or its subfolders." = "フォルダを自身やそのサブフォルダへ移動することはできません。";
+"A folder with this name already exists at the destination." = "移動先に同じ名前のフォルダがあります。";
+"Save the pending changes before moving this folder." = "フォルダを移動する前に変更を保存してください。";
+"A folder is already being moved." = "別のフォルダを移動中です。";
+
+/* Settings window */
+"Restart" = "再起動";
+"Change" = "変更";
+"Follow the system, or stay light or dark" = "システムに合わせるか、ライトかダークに固定";
+"Takes effect after CoDraft restarts" = "CoDraft の再起動後に反映";
+"Button Display" = "ボタン表示";
+"When the title bar buttons show" = "タイトルバーのボタンを表示するタイミング";
+"Activate Shortcut" = "呼び出しショートカット";
+"Bring CoDraft to the front from any app" = "どのアプリからでも CoDraft を呼び出す";
+"Default Mode" = "標準のモード";
+"Write alone, or with the preview beside it" = "エディタのみ、またはプレビューを横に並べる";
+"Split" = "分割";
+"Send pasted images through an uploader app" = "貼り付けた画像をアップロードアプリで送信";
+"Line Breaks" = "改行";
+"Every Newline" = "改行ごと";
+"GitHub Style" = "GitHub 方式";
+"Each newline starts a new line in the preview" = "改行するたびにプレビューでも改行";
+"A new line in the preview needs a blank line" = "プレビューで改行するには空行が必要";
+"Open Preview At" = "プレビューの開始位置";
+"Top" = "先頭";
+"Current Position" = "現在の位置";
+"Preview Width" = "プレビューの幅";
+"Editor Font" = "エディタのフォント";
+"Preview Font" = "プレビューのフォント";
+"Code Font" = "コードのフォント";
+"Used in fenced code blocks" = "コードブロックで使用";
+"Interface Font" = "インターフェイスのフォント";
+"Used in the sidebar and note list" = "サイドバーとノート一覧で使用";
+"Presentation Font Size" = "プレゼンテーションの文字サイズ";
+"Used for CoDraft PPT slides" = "CoDraft PPT のスライドで使用";
+/* Kept in English: the local name overflows the sidebar at its default width. */
+"All Notes" = "すべてのノート";
+"Move the folder “%@” and everything in it to the Trash?" = "フォルダ「%@」とその中のすべてのファイルをゴミ箱に移動しますか？";
+"Move %d unused attachment(s) to Trash?" = "未使用の添付ファイル %d 件をゴミ箱に移動しますか？";
+"No unused attachments" = "未使用の添付ファイルはありません";
+"Title not saved. Click it again to rename" = "タイトルは保存されていません。もう一度クリックすると名前を変更できます";
+"Title is too long to save" = "タイトルが長すぎるため保存できません";
+"CoDraft cannot read this folder. If it is on a cloud drive, open that drive's app and make sure the folder shows in Finder." = "CoDraft はこのフォルダを読み取れません。クラウドドライブにある場合は、そのアプリを開いて Finder にフォルダが表示されていることを確認してください。";
+"Keep this window above other apps" = "ウインドウを常に他のアプリより手前に表示";
+"Where the preview starts when you open it" = "プレビューを開いたときの表示位置";
+"How wide the text runs in the preview" = "プレビューで本文が広がる最大幅";
+"Used in the editor" = "エディタで使用";
+"Used in the preview and exports" = "プレビューと書き出しで使用";
+"The folder your notes are stored in" = "ノートを保存するフォルダ";
+"iCloud Drive" = "iCloud Drive";
+"Moved to Trash" = "ゴミ箱に移動しました";
+"Undo" = "取り消す";
+"Press ⌘N to create a note" = "⌘N で新規ノートを作成";
+"No results" = "結果なし";
+"%@: %@" = "%@：%@";
+"CoDraft for iPhone and iPad" = "iPhone・iPad 版";
+"Pick up your iCloud Drive notes on iPhone and iPad" = "iCloud Drive のノートを iPhone と iPad でも読み書き";
+"View in App Store" = "App Store で見る";
+"Opened Files" = "開いたファイル";
+
+/* Window title of CoDraft > Open Source Licenses */
+"Open Source Licenses" = "オープンソースライセンス";
+
+"Allow CoDraft to read this folder to show the note's images" = "このフォルダの読み取りを共稿に許可すると、メモの画像が表示されます";
+"Allow" = "許可";
+
+/* Placeholder words of the templates typed as /table, /markmap, /mermaid, /plantuml, /fold and /task plus Tab */
+"Column 1" = "列1";
+"Column 2" = "列2";
+"Column 3" = "列3";
+"Topic" = "テーマ";
+"Branch 1" = "分岐1";
+"Branch 2" = "分岐2";
+"Item 1" = "項目1";
+"Item 2" = "項目2";
+"Item 3" = "項目3";
+"Start" = "開始";
+"Process" = "処理";
+"Finish" = "終了";
+"Message" = "メッセージ";
+"Click to expand" = "クリックで展開";
+"Content goes here" = "ここに内容";
+"Task 1" = "タスク1";
+"Task 2" = "タスク2";
+"Finished task" = "完了したタスク";
+
+/* Image upload to S3 or R2 */
+"Save" = "保存";
+"Set Up" = "設定";
+"Pasted images upload to %@" = "貼り付けた画像を %@ にアップロード";
+"Upload to S3 or R2" = "S3 または R2 にアップロード";
+"Could not save the secret key to the Keychain" = "シークレットキーをキーチェーンに保存できませんでした";
+"Images go to your bucket and the note links them through the public URL. The secret key is kept in your Keychain." = "画像はバケットにアップロードされ、ノートには公開 URL でリンクされます。シークレットキーはキーチェーンに保存されます。";
+"Todo" = "ToDo";
+
+/* Content width and external folder switching */
+"Content Width" = "本文の幅";
+"Maximum width for editing and preview" = "編集とプレビューで本文が広がる最大幅";
+"Open" = "開く";
+"Choose a Markdown file or folder to open" = "開く Markdown ファイルまたはフォルダを選択";
+"Folder or file no longer exists" = "フォルダまたはファイルが見つかりません";
+"No Recent Locations" = "最近開いた項目はありません";
+"Clear Menu" = "メニューを消去";
+
+/* Mobile sync guide */
+"Scan with iPhone Camera to install from the App Store" = "iPhone のカメラで読み取って App Store からインストール";
+"Your notes are already in iCloud Drive. Open the same folder on iPhone to sync right away." = "ノートはすでに iCloud Drive にあります。iPhone で同じフォルダを開けばすぐに同期できます。";
+"Move your notes folder into iCloud Drive so iPhone and iPad can open the same files." = "ノートフォルダを iCloud Drive に移すと、iPhone や iPad から同じファイルを同期できます。";
+"Keep using this Mac app as-is. Your Markdown files, images and pins stay untouched." = "この Mac 版はそのまま使えます。Markdown ファイル、画像、ピン留めは一切変わりません。";
+"Open iCloud Drive" = "iCloud Drive を開く";
+"Open in App Store" = "App Store で開く";
+
+/* Local AI tools */
+"AI Tools" = "AI ツール";
+"Close AI Tools" = "AI ツールを閉じる";
+"Local actions only · no model or network" = "ローカル処理のみ · モデルやネットワークは使いません";
+"Summarize" = "要約";
+"Clean Formatting" = "書式を整える";
+"Extract Tasks" = "タスクを抽出";
+"Copy Context" = "コンテキストをコピー";
+"Copy Result" = "結果をコピー";
+"Choose an action to inspect this note." = "このノートを調べる操作を選択してください。";
+"No readable content found." = "読み取れる内容がありません。";
+"Formatting is already clean." = "書式はすでに整っています。";
+"Apply to Note" = "ノートに適用";
+"No open tasks found." = "未完了のタスクはありません。";
+"Untitled task" = "無題のタスク";
+"Summary" = "要約";
+"Cleaned Formatting" = "書式を整理しました";
+"Open Tasks" = "未完了のタスク";
+"Context" = "コンテキスト";
+"Open a note to use local tools." = "ノートを開くとローカルツールを使えます。";
+"Working locally…" = "ローカルで処理中…";
+"The note changed. Run the action again." = "ノートが変更されました。もう一度実行してください。";
+"Formatting could not be applied." = "書式を適用できませんでした。";
+"Formatting applied" = "書式を適用しました";
+"Copied to clipboard" = "クリップボードにコピーしました";
+"%d notes selected for context" = "コンテキスト用に%d件のノートを選択中";
+"Approximately %d tokens" = "約%dトークン";
+"Frontmatter" = "フロントマター";
+"Send Note to Web Chat" = "ノートをWebチャットへ送る";
+"Insert Web Selection" = "Webの選択範囲を挿入";
+"Reload Web Chat" = "Webチャットを再読み込み";
+"Local Note Tools" = "ノートのローカルツール";
+"Inserted into note" = "ノートに挿入しました";
+"Select a web answer first" = "先にWebの回答を選択してください";
+"Insert the current note into the official web chat composer" = "現在のノートを公式Webチャットの入力欄に挿入";
+"Select an answer in the web chat, then insert it into the note" = "Webチャットで回答を選択してからノートに挿入";
+"The web chat composer is not ready" = "Webチャットの入力欄をまだ使用できません";
+"Sent to web chat" = "Webチャットに送信しました";
+"Ask the official web chat" = "公式Webチャットに質問";
+"Include context" = "コンテキストを含める";
+"No note selected" = "ノートが選択されていません";
+"Current note context" = "現在のノートのコンテキスト";
+"Write a request, then send it to the selected provider" = "リクエストを書いて選択したサービスに送信";
+"Send" = "送信";

@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug CoDraft (LLDB DAP)",
+      "type": "lldb-dap",
+      "request": "launch",
+      "program": "${workspaceFolder}/.vscode/DerivedData/Build/Products/Debug/CoDraft.app/Contents/MacOS/CoDraft",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "xcodebuild Debug",
+      "env": { "NSUnbufferedIO": "YES" },
+      "stopOnEntry": false
+    }
+  ]
+}

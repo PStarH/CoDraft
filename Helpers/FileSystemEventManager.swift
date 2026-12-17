@@ -1,0 +1,586 @@
+import Foundation
+
+/// What a window does when notes change on disk behind its back. The
+/// storyboard window and the SwiftUI shell both implement it, so external
+/// edits, imports, removals and conflict backups work the same in either.
+@MainActor
+protocol FileSystemEventHost: AnyObject {
+    /// Re-runs the list query, then selects `note` if given.
+    func fsReloadList(selecting note: Note?, completion: (@MainActor @Sendable () -> Void)?)
+    func fsInsert(_ note: Note)
+    func fsReloadSidebar()
+    func fsSelectFirstNote()
+    func fsRemove(_ notes: [Note])
+    func fsReload(_ note: Note)
+    func fsRefillEditor()
+    /// The note that owns the editor buffer, and the buffer's text.
+    var fsEditorBuffer: (owner: Note?, text: String)? { get }
+    func fsToast(_ message: String, style: ToastStyle)
+}
+
+@MainActor
+class FileSystemEventManager {
+    private let storage: Storage
+    private weak var delegate: FileSystemEventHost?
+    private var watcher: FileWatcher?
+    /// The one deferred re-check each note may have waiting; scheduling
+    /// another replaces it.
+    private var recheckTokens: [ObjectIdentifier: Int] = [:]
+    private var lastRecheckToken = 0
+    /// Deferred re-checks that ran, for tests.
+    private(set) var deferredRecheckRuns = 0
+    private var observedFolders: [String] {
+        storage.getProjectPaths()
+    }
+
+    init(storage: Storage, delegate: FileSystemEventHost) {
+        self.storage = storage
+        self.delegate = delegate
+    }
+
+    public func start() {
+        watcher = FileWatcher(observedFolders)
+        watcher?.callback = { [weak self] event in
+            Task { @MainActor in
+                self?.handleFileSystemEvent(event)
+            }
+        }
+        watcher?.start()
+    }
+
+    func handleFileSystemEvent(_ event: FileWatcherEvent) {
+        do {
+            guard let url = createURL(from: event.path) else {
+                throw FileSystemError.invalidPath(event.path)
+            }
+            if storage.deferDuringFolderMove(
+                at: url,
+                handler: { [weak self] url in
+                    self?.recheckMovedPath(url)
+                })
+            {
+                return
+            }
+            guard !UserDataService.instance.fsUpdatesDisabled else { return }
+
+            guard !Self.isConflictBackup(url), isValidFileType(url) else { return }
+
+            let processedURL = url
+
+            switch (
+                event.fileRemoved || event.dirRemoved,
+                event.fileRenamed || event.dirRenamed,
+                event.fileCreated,
+                event.fileChange
+            ) {
+            case (true, _, _, _):
+                try handleFileRemoval(url: url)
+            case (_, true, _, _):
+                try handleFileMove(url: url)
+            case (_, _, true, _):
+                try handleFileCreation(url: processedURL)
+            case (_, _, _, true):
+                try handleFileChange(url: processedURL)
+            default:
+                break
+            }
+        } catch {
+            AppDelegate.trackError(error, context: "FileSystemEventManager.handleEvent")
+        }
+    }
+
+    private func recheckMovedPath(_ url: URL) {
+        guard !Self.isConflictBackup(url), storage.allowedExtensions.contains(url.pathExtension.lowercased()) else { return }
+        if let note = storage.getBy(url: url) {
+            if FileManager.default.fileExists(atPath: url.path) {
+                recheckNote(note)
+            } else {
+                removeNote(note: note)
+            }
+        } else if FileManager.default.fileExists(atPath: url.path) {
+            importNote(url)
+        }
+    }
+
+    enum FileSystemError: Error, LocalizedError {
+        case invalidPath(String)
+        case noteNotFound(URL)
+        case importFailed(URL)
+        case updateFailed(URL)
+
+        var errorDescription: String? {
+            switch self {
+            case .invalidPath(let path):
+                return "Invalid file path: \(path)"
+            case .noteNotFound(let url):
+                return "Note not found: \(url.lastPathComponent)"
+            case .importFailed(let url):
+                return "Failed to import note: \(url.lastPathComponent)"
+            case .updateFailed(let url):
+                return "Failed to update note: \(url.lastPathComponent)"
+            }
+        }
+    }
+
+    private func createURL(from path: String) -> URL? {
+        guard let encodedPath = path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) else {
+            return nil
+        }
+        return URL(string: "file://" + encodedPath)
+    }
+
+    private func isValidFileType(_ url: URL) -> Bool {
+        if let project = storage.getProjectBy(url: url),
+            Storage.shouldHideRemovedTrashItem(at: url, in: project)
+        {
+            return false
+        }
+
+        guard storage.allowedExtensions.contains(url.pathExtension.lowercased()) else { return false }
+        // A path that is gone has no type to read, so the UTI check refused
+        // every removal and rename: notes deleted or renamed outside CoDraft
+        // stayed listed. The extension is all a missing file can be judged by.
+        guard FileManager.default.fileExists(atPath: url.path) else { return true }
+        return storage.isValidUTI(url: url)
+    }
+
+    /// The note at a path an event names. Events report the path as the disk
+    /// names it (/private/tmp) while notes may be registered by the resolved
+    /// one, and a file that is gone no longer resolves, so its folder is.
+    private func listedNote(at url: URL) -> Note? {
+        if let note = storage.getBy(url: url) { return note }
+        let resolved = Storage.resolvingFolder(of: url)
+        guard resolved.path != url.path else { return nil }
+        return storage.getBy(url: resolved)
+    }
+
+    private func handleFileRemoval(url: URL) throws {
+        // FSEvents folds removal, creation and rename into one event when a
+        // file is replaced (git checkout, sync clients, editors that unlink and
+        // rewrite). A file that is still there was replaced, not deleted:
+        // removing it retired the note and dropped its last debounced edits.
+        if FileManager.default.fileExists(atPath: url.path) {
+            if storage.getBy(url: url) != nil {
+                try handleFileChange(url: url)
+            } else {
+                try handleFileCreation(url: url)
+            }
+            return
+        }
+        // CoDraft's own deletes retire the note before the event arrives, so
+        // a missing note here is expected, not an error worth logging.
+        guard let note = listedNote(at: url) else {
+            refreshTrashRow(afterLosing: url)
+            return
+        }
+        removeNote(note: note)
+    }
+
+    /// The Trash row shows only while the Trash holds a note, and the Trash
+    /// is not loaded until opened, so a Trash file another device removed
+    /// (emptied, restored) has no note here to retire; the sidebar still has
+    /// to look again or the row stays with nothing in it.
+    private func refreshTrashRow(afterLosing url: URL) {
+        guard storage.getProjectBy(url: url)?.isTrash == true else { return }
+        Task { @MainActor [weak self] in
+            self?.delegate?.fsReloadSidebar()
+        }
+    }
+
+    private func handleFileMove(url: URL) throws {
+        moveHandler(url: url, pathList: observedFolders)
+    }
+
+    private func handleFileCreation(url: URL) throws {
+        guard checkFile(url: url, pathList: observedFolders) else {
+            throw FileSystemError.importFailed(url)
+        }
+        importNote(url)
+    }
+
+    private func handleFileChange(url: URL) throws {
+        guard let note = storage.getBy(url: url) else {
+            throw FileSystemError.noteNotFound(url)
+        }
+
+        Task { @MainActor [weak self] in
+            self?.reloadNote(note: note)
+        }
+    }
+
+    private func moveHandler(url: URL, pathList: [String]) {
+        let fileExistsInFS = checkFile(url: url, pathList: pathList)
+
+        guard let note = fileExistsInFS ? storage.getBy(url: url) : listedNote(at: url) else {
+            if fileExistsInFS {
+                importNote(url)
+            } else {
+                refreshTrashRow(afterLosing: url)
+            }
+            return
+        }
+
+        if fileExistsInFS {
+            Task { @MainActor [weak self] in
+                self?.renameNote(note: note)
+            }
+        } else {
+            removeNote(note: note)
+        }
+    }
+
+    private func checkFile(url: URL, pathList: [String]) -> Bool {
+        let parentPath = url.deletingLastPathComponent().resolvingSymlinksInPath().path
+        let resolvedPathList = pathList.map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path }
+        return FileManager.default.fileExists(atPath: url.path)
+            && storage.allowedExtensions.contains(url.pathExtension.lowercased())
+            && storage.isValidUTI(url: url)
+            && resolvedPathList.contains(parentPath)
+    }
+
+    private func importNote(_ url: URL) {
+        // Imported under the path its folder is registered by, so the note
+        // and its project agree.
+        let processedURL = storage.projectContainingPathAsGiven(url) ? url : Storage.resolvingFolder(of: url)
+
+        if let existingNote = storage.getBy(url: processedURL) {
+            Task { @MainActor [weak self] in
+                self?.handleExistingNote(existingNote)
+            }
+            return
+        }
+
+        guard storage.getProjectBy(url: processedURL) != nil else { return }
+
+        PinSync.followRename(to: processedURL)
+        guard let note = storage.initNote(url: processedURL) else { return }
+        note.load()
+        note.loadModifiedLocalAt()
+        storage.add(note)
+
+        Task { @MainActor [weak self] in
+            self?.updateUIForNewNote(note)
+        }
+
+        if note.name == "CoDraft - Readme.md" {
+            Task { @MainActor [weak self] in
+                self?.handleReadmeFile(note)
+            }
+        }
+    }
+
+    @MainActor
+    private func handleExistingNote(_ note: Note) {
+        guard note.url == UserDataService.instance.focusOnImport else { return }
+
+        delegate?.fsReloadList(selecting: note) {
+            UserDataService.instance.focusOnImport = nil
+        }
+    }
+
+    @MainActor
+    private func updateUIForNewNote(_ note: Note) {
+        if let focusURL = UserDataService.instance.focusOnImport,
+            let focusNote = storage.getBy(url: focusURL)
+        {
+            delegate?.fsReloadList(selecting: focusNote) {
+                UserDataService.instance.focusOnImport = nil
+                self.delegate?.fsReloadSidebar()
+            }
+        } else {
+            if !note.isTrash() {
+                delegate?.fsInsert(note)
+            }
+            delegate?.fsReloadSidebar()
+        }
+    }
+
+    @MainActor
+    private func handleReadmeFile(_ note: Note) {
+        delegate?.fsReloadList(selecting: nil) {
+            self.delegate?.fsSelectFirstNote()
+            note.addPin()
+            self.delegate?.fsReloadSidebar()
+        }
+    }
+
+    @MainActor
+    private func renameNote(note: Note) {
+        if storage.deferDuringFolderMove(at: note.url, handler: { [weak self] url in self?.recheckMovedPath(url) }) { return }
+        if note.url == UserDataService.instance.focusOnImport {
+            delegate?.fsReloadList(selecting: note) {
+                UserDataService.instance.focusOnImport = nil
+            }
+        } else {
+            reloadNote(note: note)
+        }
+    }
+
+    private func removeNote(note: Note) {
+        let leavesTrash = note.isTrash()
+        storage.removeNotes(notes: [note], fsRemove: false) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.delegate?.fsRemove([note])
+                if leavesTrash { self?.delegate?.fsReloadSidebar() }
+            }
+        }
+    }
+
+    @MainActor
+    private func reloadNote(note: Note) {
+        if storage.deferDuringFolderMove(at: note.url, handler: { [weak self] url in self?.recheckMovedPath(url) }) { return }
+        // Skip reload while a debounced save is pending: the disk content
+        // we'd read might be from before our save lands. Re-check shortly
+        // after the save fires so a real external change is not lost; a
+        // change made elsewhere meanwhile is backed up by that save
+        // (`Note.keepVersionWrittenElsewhere`), not written over.
+        if note.hasPendingSave {
+            scheduleRecheck(of: note)
+            return
+        }
+        // Checked now, so a re-check still waiting has nothing left to do.
+        recheckTokens[ObjectIdentifier(note)] = nil
+
+        // A note whose body was never read has nothing in memory to go stale:
+        // opening it reads the disk. Comparing its empty buffer with the file
+        // called every such note changed, so each iCloud touch loaded bodies
+        // and reloaded the list, which dropped the selection.
+        guard note.isContentLoaded else {
+            delegate?.fsReload(note)
+            return
+        }
+
+        let wasLoadFailed = note.loadFailed
+        guard let read = note.readFile() else { return }
+        let fsContent = read.text
+
+        let memoryContent = note.content.attributedSubstring(from: NSRange(0..<note.content.length))
+        let contentChanged = fsContent.string != memoryContent.string
+
+        // The same text in other bytes (a byte-order mark added elsewhere)
+        // is what the note now knows of its file, or its next save would
+        // keep it as a version written elsewhere.
+        guard contentChanged else {
+            note.diskState = Note.DiskState(stamp: read.stamp, digest: read.digest)
+            return
+        }
+
+        // A rename's link pass may have written this file under a note
+        // opened since it began: when the difference is exactly its link
+        // edit, adoptRewrittenNotes brings it in, so it is no conflict to
+        // back up; checked again once the pass is done. Any other change is
+        // an outside edit and takes the conflict path at once.
+        if storage.pendingWikilinkRewrite != nil, storage.isPendingRenameWrite(of: memoryContent.string, disk: fsContent.string) {
+            scheduleRecheck(of: note)
+            return
+        }
+
+        // Conflict-aware path for the active editor or a note with unsaved
+        // changes whose prior write failed (`note.needsSave`):
+        // If local unsaved text diverges from disk before we overwrite
+        // `note.content`, write a conflict backup so the user's text is never
+        // silently destroyed by an external sync / editor. Skip when the
+        // previous load had failed (`loadFailed`), so U+FFFD replacement text
+        // is never archived over a repaired file.
+        if !wasLoadFailed {
+            let localCopy: String?
+            if EditTextView.note == note,
+                let buffer = delegate?.fsEditorBuffer,
+                // In preview-family modes the buffer may still hold another
+                // note's text (#543); only treat it as this note's local copy
+                // when the storage owner matches, or the backup would contain
+                // the wrong note's content.
+                buffer.owner === note
+            {
+                localCopy = buffer.text
+            } else if note.needsSave {
+                localCopy = memoryContent.string
+            } else {
+                localCopy = nil
+            }
+            if let localCopy, localCopy != fsContent.string {
+                AppEnvironment.current.versionManager.saveConflictSnapshot(for: note.url, text: localCopy)
+                let backedUp = Self.writeConflictBackup(for: note, editorContent: localCopy, storage: storage)
+                delegate?.fsToast(
+                    I18n.str(backedUp ? "Changed on disk. Your version was backed up" : "Changed on disk. Your version is in version history"),
+                    style: .failure)
+            }
+        }
+
+        note.content = NSMutableAttributedString(attributedString: fsContent)
+        note.discardPendingSave()
+        note.diskState = Note.DiskState(stamp: read.stamp, digest: read.digest)
+        // Backlinks follow the text another device wrote, as a read does
+        // (`Note.adoptReadContent`); they kept the links from before.
+        if !note.isTrash(), !note.project.isExternal {
+            AppEnvironment.current.wikilinkIndex.updateNote(title: note.title, content: fsContent.string, url: note.url)
+        }
+        // The text just read is the file's: without the date, the refill
+        // below took the note for stale, read it again after an await and
+        // applied it after the editor's place had been put back.
+        note.loadModifiedLocalAt()
+        // The per-note UndoManager (Views/EditTextView.swift undo policy) is
+        // tied to textStorage edits made within CoDraft. After we replace
+        // note.content with the disk version, any action still on that
+        // manager points at pre-external-change state. Cmd-Z would happily
+        // pop that state back into the editor, and the next debounced save
+        // would write it to disk, silently undoing the external change. Wipe
+        // the manager so undo can only target edits made *after* the merge.
+        note.undoManager.removeAllActions()
+        delegate?.fsReload(note)
+
+        if EditTextView.note == note {
+            delegate?.fsRefillEditor()
+        }
+    }
+
+    static let conflictsFolderName = ".miaoyan-conflicts"
+
+    /// A backup written by writeConflictBackup. Reporting it as a missing
+    /// note filled the diagnostics log, which keeps only 50 entries.
+    static func isConflictBackup(_ url: URL) -> Bool {
+        url.pathComponents.contains(conflictsFolderName)
+    }
+
+    /// Whether the backup was written.
+    @discardableResult
+    static func writeConflictBackup(for note: Note, editorContent: String, storage: Storage) -> Bool {
+        // Conflicts must NOT live in a note's folder, or they would be listed
+        // as notes. They go to one hidden folder inside the storage root:
+        // storage scanning skips hidden folders, and the watcher, which does
+        // see writes there, ignores them through isConflictBackup. The root's
+        // parent is not used because a sandboxed app may not write there.
+        // The root loaded at launch, not the folder Settings may already
+        // point at for the next start.
+        // A file opened on its own sits in the user's folder, not a
+        // library, so its backups go to the app's own support folder.
+        let conflictsRoot: URL
+        if UserDefaultsManagement.isSingleMode || note.project.isExternal {
+            conflictsRoot = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+                .appendingPathComponent("com.tw93.miaoyan", isDirectory: true)
+                .appendingPathComponent(Self.conflictsFolderName, isDirectory: true)
+        } else if let storageRoot = storage.getDefault()?.url ?? UserDefaultsManagement.storageUrl {
+            conflictsRoot = storageRoot.appendingPathComponent(Self.conflictsFolderName, isDirectory: true)
+        } else {
+            let err = NSError(
+                domain: "com.tw93.miaoyan.conflict",
+                code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "storageUrl unavailable, conflict backup skipped"])
+            AppDelegate.trackError(err, context: "FileSystemEventManager.writeConflictBackup")
+            return false
+        }
+        do {
+            try FileManager.default.createDirectory(at: conflictsRoot, withIntermediateDirectories: true)
+        } catch {
+            AppDelegate.trackError(error, context: "FileSystemEventManager.writeConflictBackup.createDir")
+            return false
+        }
+
+        // To the millisecond: two backups in one second wrote over each other.
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let timestamp = formatter.string(from: Date())
+            .replacingOccurrences(of: ":", with: "-")
+        let projectName = note.project.url.lastPathComponent
+        let safeProject = projectName.replacingOccurrences(of: "/", with: "_")
+        let base = note.url.deletingPathExtension().lastPathComponent
+        let safeBase = base.replacingOccurrences(of: "/", with: "_")
+        let ext = note.url.pathExtension
+        let suffix = ext.isEmpty ? "-\(timestamp)" : "-\(timestamp).\(ext)"
+        let maxPrefixBytes = max(1, Note.maxFileNameBytes - suffix.utf8.count)
+        let rawPrefix = "\(safeProject)-\(safeBase)"
+        let prefix = Self.truncateUTF8(rawPrefix, maxBytes: maxPrefixBytes)
+        let backupURL = conflictsRoot.appendingPathComponent(prefix + suffix)
+        do {
+            try editorContent.write(to: backupURL, atomically: true, encoding: .utf8)
+            pruneOldConflictBackups(in: conflictsRoot)
+            return true
+        } catch {
+            AppDelegate.trackError(error, context: "FileSystemEventManager.writeConflictBackup")
+            return false
+        }
+    }
+
+    private static func truncateUTF8(_ string: String, maxBytes: Int) -> String {
+        guard string.utf8.count > maxBytes else { return string }
+        var result = ""
+        var used = 0
+        for scalar in string.unicodeScalars {
+            let scalarBytes = String(scalar).utf8.count
+            if used + scalarBytes > maxBytes { break }
+            result.unicodeScalars.append(scalar)
+            used += scalarBytes
+        }
+        return result.isEmpty ? "note" : result
+    }
+
+    /// Cap the conflict-backup directory so heavy sync setups (many small
+    /// conflicts a day) don't grow the folder unboundedly. Retain the most
+    /// recent N entries unconditionally, plus anything younger than `maxAge`.
+    /// All other entries are removed best-effort.
+    private static func pruneOldConflictBackups(in directory: URL) {
+        let keepCount = 100
+        let maxAge: TimeInterval = 30 * 24 * 60 * 60  // 30 days
+
+        let resourceKeys: [URLResourceKey] = [.contentModificationDateKey]
+        guard
+            let files = try? FileManager.default.contentsOfDirectory(
+                at: directory,
+                includingPropertiesForKeys: resourceKeys,
+                options: [.skipsHiddenFiles])
+        else { return }
+
+        struct Entry {
+            let url: URL
+            let mtime: Date
+        }
+        let entries: [Entry] = files.compactMap { url in
+            guard
+                let values = try? url.resourceValues(forKeys: Set(resourceKeys)),
+                let mtime = values.contentModificationDate
+            else { return nil }
+            return Entry(url: url, mtime: mtime)
+        }
+        let sorted = entries.sorted { $0.mtime > $1.mtime }
+        let cutoff = Date().addingTimeInterval(-maxAge)
+
+        for (idx, entry) in sorted.enumerated() {
+            // Always keep the newest `keepCount` entries.
+            if idx < keepCount { continue }
+            // For older entries beyond the cap, only delete those past
+            // maxAge so a one-time burst of conflicts isn't immediately
+            // pruned in the same session.
+            if entry.mtime < cutoff {
+                try? FileManager.default.removeItem(at: entry.url)
+            }
+        }
+    }
+
+    @MainActor
+    public func recheckNote(_ note: Note) {
+        reloadNote(note: note)
+    }
+
+    /// Every typing pause asks for a re-check, and while the save is pending
+    /// each one used to start its own 1.6s chain, every chain ending in a
+    /// main-thread read of the note. Only the latest request per note runs.
+    private func scheduleRecheck(of note: Note) {
+        let key = ObjectIdentifier(note)
+        lastRecheckToken += 1
+        let token = lastRecheckToken
+        recheckTokens[key] = token
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { [weak self] in
+            Task { @MainActor [weak self] in
+                guard let self, self.recheckTokens[key] == token else { return }
+                self.recheckTokens[key] = nil
+                self.deferredRecheckRuns += 1
+                self.recheckNote(note)
+            }
+        }
+    }
+
+    public func restart() {
+        watcher?.stop()
+        start()
+    }
+}

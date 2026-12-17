@@ -1,0 +1,128 @@
+# ====================
+# Xcode & iOS Development
+# ====================
+
+# User-specific Xcode files
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+CoDraft.xcworkspace/xcuserdata/*
+CoDraft.xcworkspace/xcshareddata/*
+CoDraft.xcodeproj/xcuserdata/*
+
+# Build artifacts and derivatives
+DerivedData/
+.build/
+build/
+_build/
+temp_check_keys/
+*.dSYM
+*.dSYM.zip
+*.app.dSYM.zip
+
+# Python bytecode from scripts/*.py
+__pycache__/
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved.backup
+
+# Playgrounds
+*.playground
+
+# ====================
+# CocoaPods & Dependencies
+# ====================
+Pods/
+Podfile.lock
+
+# ====================
+# macOS System Files
+# ====================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ====================
+# Development Tools & IDEs
+# ====================
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.swp
+*.swo
+~*
+
+# Local Claude Code overrides
+CLAUDE.local.md
+
+# ====================
+# Node.js & Web Development
+# ====================
+node_modules/
+package-lock.json
+.husky/
+
+# ====================
+# Temporary & Backup Files
+# ====================
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+.#*
+\#*#
+
+# ====================
+# Logs & Debug Files
+# ====================
+*.log
+*.out
+*.err
+
+# ====================
+# Project Specific
+# ====================
+# Release & Distribution
+/Releases/
+/Release/
+/dist/
+*.ipa
+appcast.xml
+
+# Documentation & Demo files
+# docs/ stays local except the incident ledger, which CI checks, and the
+# weekly-audit run log, which the next run reads for its window and decisions,
+# and the release-pending ledger, which the next release reads.
+docs/*
+!docs/incidents.md
+!docs/weekly-audit.md
+!docs/release-pending.md
+index.html
+Resources/DownView.bundle/demo.html
+
+# Legacy & Deprecated
+IrEditor/
+fonts/
+# The bundled wordmark face; core.ignorecase lets fonts/ match it.
+!Resources/Fonts/
+# KaTeX's fonts in the preview bundle, so formulas typeset offline.
+!Resources/DownView.bundle/css/fonts/
+
+# AI agent files
+# AGENTS.md is committed (Claude Code reads it directly, no CLAUDE.md);
+# only the per-user overrides and private skills stay local.
+CLAUDE.local.md
+AGENTS.override.md
+.claude/settings.local.json
+.agents/settings.local.json
+
+# Local AI Assistant files
+journal/
